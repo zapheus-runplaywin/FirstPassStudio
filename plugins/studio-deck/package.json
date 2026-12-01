@@ -16,19 +16,19 @@
 		"test:ci": "tsx --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=../../test/support/github-report.mts --test-reporter-destination=stdout test/*.test.ts"
 	},
 	"devDependencies": {
-		"@elgato/cli": "1.10.3",
+		"@elgato/cli": "1.10.5",
 		"@rollup/plugin-commonjs": "29.0.3",
 		"@rollup/plugin-node-resolve": "16.0.3",
 		"@rollup/plugin-terser": "1.0.2",
-		"@tsconfig/node24": "24.0.5",
-		"@types/node": "26.6.6",
+		"@tsconfig/node24": "24.0.6",
+		"@types/node": "26.6.11",
 		"esbuild": "0.28.2",
-		"rollup": "4.66.0",
+		"rollup": "4.68.9",
 		"rollup-plugin-esbuild": "6.2.1",
 		"tsx": "4.23.15",
 		"typescript": "7.0.2"
 	},
 	"dependencies": {
-		"@elgato/streamdeck": "3.0.3"
+		"@elgato/streamdeck": "3.0.6"
 	}
 }
