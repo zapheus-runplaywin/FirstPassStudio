@@ -11,5 +11,8 @@
   "devDependencies": {
     "node-gyp": "13.1.0"
   },
-  "gypfile": false
+  "gypfile": false,
+  "overrides": {
+    "tar": "7.5.21"
+  }
 }
