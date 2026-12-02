@@ -125,12 +125,9 @@ jobs:
       - run: npm ci --ignore-scripts && npm run build
         working-directory: .
       - run: npm ci --ignore-scripts
-      # The plugin's shipped packages (@elgato/streamdeck and what it pulls in), as above. A warning rather
-      # than a failure for now: @elgato/streamdeck 3.0.3 (the latest) pulls in a zod with a known
-      # memory-exhaustion advisory that only the plugin's own settings could trigger, and there is no
-      # release without it yet. Drop continue-on-error once a bump clears it.
+      # The plugin's shipped packages (@elgato/streamdeck and what it pulls in), as above: a known high or
+      # critical vulnerability turns the run red.
       - run: npm audit --omit=dev --audit-level=high
-        continue-on-error: true
       - run: npm run typecheck
       # The bundle the Mac app packs, so a dependency update that breaks it shows here first.
       - run: npm run build
