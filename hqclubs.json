@@ -6,12 +6,6 @@
       "name": "West Coast Thunder",
       "supabaseUrl": "https://gfadnwpxyartrfkrhhlr.supabase.co",
       "anonKey": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdmYWRud3B4eWFydHJma3JoaGxyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIwNTkyNzEsImV4cCI6MjEwNzYzNTI3MX0.dInH_yUCZymzXpW-uFwyM1hrbkZaV1fWufKO6P9ME4E"
-    },
-    {
-      "code": "THUNDERTEST",
-      "name": "West Coast Thunder (test)",
-      "supabaseUrl": "https://kaefcdcrkinzxvcseeye.supabase.co",
-      "anonKey": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImthZWZjZGNya2luenh2Y3NlZXllIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTE0MzAzODksImV4cCI6MjEwNzAwNjM4OX0.f9wrm7GHlXky59HTG2b90thRtFdxx0tRRPpgyyZqTvo"
     }
   ]
 }
