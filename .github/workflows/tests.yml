@@ -32,7 +32,9 @@ jobs:
   studio:
     name: Studio
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    # The suite took about 7 minutes on 22 Nov 2026 but runs fewer test files at once on today's runners
+    # and passed 15 minutes on 1 and 2 Dec without a failure, so it gets room to finish.
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
