@@ -26,23 +26,23 @@
     "pretest:ci": "npm run build && tsc -p test"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "1.8.0",
+    "@anthropic-ai/sdk": "1.14.0",
     "@firstpass/engine": "0.2.1",
     "@firstpass/playhq": "0.2.0",
     "@firstpass/schema": "0.2.0",
-    "@google/genai": "3.3.0",
-    "@supabase/realtime-js": "2.119.0",
-    "atem-connection": "3.10.3",
+    "@google/genai": "3.6.1",
+    "@supabase/realtime-js": "2.119.2",
+    "atem-connection": "3.11.1",
     "electron-updater": "6.8.11",
-    "openai": "7.56.0",
+    "openai": "7.65.0",
     "qrcode-generator": "2.0.4",
     "yaml": "2.9.1"
   },
   "devDependencies": {
-    "@types/node": "24.19.2",
-    "electron": "45.1.0",
+    "@types/node": "26.6.11",
+    "electron": "45.5.0",
     "electron-builder": "26.18.0",
-    "playwright": "1.64.1",
+    "playwright": "1.65.1",
     "typescript": "7.0.2"
   },
   "build": {
