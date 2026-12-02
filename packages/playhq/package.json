@@ -36,9 +36,9 @@
     "test:dist": "node --test test-dist/*.test.cjs test-dist/*.test.mjs"
   },
   "devDependencies": {
-    "@types/node": "24.19.2",
-    "@vitest/coverage-v8": "4.1.12",
+    "@types/node": "26.6.11",
+    "@vitest/coverage-v8": "5.1.2",
     "typescript": "7.0.2",
-    "vitest": "4.1.12"
+    "vitest": "5.1.2"
   }
 }
