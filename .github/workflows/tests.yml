@@ -1,5 +1,6 @@
-# Runs the tests on every pull request (and on main after a merge), so a change that breaks
-# something shows as a red check on the pull request before it's merged.
+# Runs the tests on every pull request, so a change that breaks something shows as a red check on the
+# pull request before it's merged. Not again on main after a merge: the Mac app build (mac-app.yml) runs
+# the same Studio tests on every merge before it builds, and Run workflow here runs them all by hand.
 #   Studio: npm test (test/*.test.mts, type checked first), the helper, scenes, sequences, music, packing, every page in a browser, and the
 #   Mac app itself (Electron, on a virtual display); and FirstPass's own packages in packages/ (@firstpass/playhq):
 #   built, their tests, type check, and the built files loaded as Studio loads them.
@@ -14,13 +15,9 @@ name: Tests
 
 on:
   pull_request:
-  push:
-    branches: [main]
   workflow_dispatch:
 
-# A newer push to the same pull request replaces a run still going. On main every merge gets
-# its own run that finishes, so merges close together don't send "Run cancelled" emails and
-# each merge's result is known.
+# A newer push to the same pull request replaces a run still going. A run by hand finishes.
 concurrency:
   group: tests-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
