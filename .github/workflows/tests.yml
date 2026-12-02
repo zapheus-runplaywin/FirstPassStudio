@@ -1,6 +1,7 @@
 # Runs the tests on every pull request, so a change that breaks something shows as a red check on the
 # pull request before it's merged. Not again on main after a merge: the Mac app build (mac-app.yml) runs
-# the same Studio tests on every merge before it builds, and Run workflow here runs them all by hand.
+# the same Studio tests on every merge before it builds, security-audit.yml repeats the audits on main,
+# and Run workflow here runs them all by hand.
 #   Studio: npm test (test/*.test.mts, type checked first), the helper, scenes, sequences, music, packing, every page in a browser, and the
 #   Mac app itself (Electron, on a virtual display); and FirstPass's own packages in packages/ (@firstpass/playhq):
 #   built, their tests, type check, and the built files loaded as Studio loads them.
