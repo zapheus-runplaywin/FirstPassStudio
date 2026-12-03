@@ -7,7 +7,8 @@ Pty Ltd copyright line and say no right to use, copy, modify or distribute is
 granted. The app's package.json (and its lockfile entry) must say UNLICENSED
 with private true, so npm never publishes the app or reads it as open source;
 @firstpass/playhq is published, so it says UNLICENSED, and npm packs its LICENSE
-with it.
+with it; it is published without a provenance statement, which npm refuses from
+a private repository.
 Run by Tests (docs/specs/engineering-and-releases.md, ENG-6)."""
 
 import json
@@ -50,6 +51,12 @@ check(lock['packages'][''].get('license') == 'UNLICENSED', 'package-lock.json ro
 playhq = json.loads((ROOT / 'packages/playhq/package.json').read_text(encoding='utf-8'))
 check(playhq.get('license') == 'UNLICENSED', '@firstpass/playhq is UNLICENSED')
 # npm packs a LICENSE beside package.json whatever "files" lists, so the copy checked above is the one published.
+
+# No provenance statement: npm refuses the whole publish (422) when a private repository asks for one.
+check(playhq.get('publishConfig', {}).get('provenance') is False, "@firstpass/playhq's publishConfig turns provenance off")
+workflow = (ROOT / '.github/workflows/publish-packages.yml').read_text(encoding='utf-8')
+check('--provenance=false' in workflow and '--provenance ' not in workflow.replace('--provenance=false', ''),
+      'Publish packages asks for no provenance statement')
 
 if failures:
     sys.exit(f'{len(failures)} licence check(s) failed')

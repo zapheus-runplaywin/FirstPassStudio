@@ -2,8 +2,9 @@
 # and HQ install them. A package is published when main has a version of it that npm doesn't have yet: a pull
 # request that changes a package bumps its version in package.json and adds a line to its CHANGELOG.md.
 # npm trusted publishing: npm trusts this workflow in this repository (set once on npmjs.com, in each package's
-# settings), so no npm token is stored anywhere; each version also gets a provenance statement linking it to
-# the commit and run that built it. npm only lets a package that already exists name a trusted publisher, so a
+# settings), so no npm token is stored anywhere. No provenance statement is published: npm only accepts one from a
+# public repository, and refuses the whole publish (422) when a private one asks for it, so it is turned off here and
+# in the package's publishConfig (as in FirstPassVisionVantage). npm only lets a package that already exists name a trusted publisher, so a
 # new package's first version is published by hand once (npm publish --workspace <name> --access public).
 name: Publish packages
 
@@ -28,7 +29,7 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: read
-      # The OIDC token npm's trusted publishing checks (and the provenance statement).
+      # The OIDC token npm's trusted publishing checks.
       id-token: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -53,6 +54,6 @@ jobs:
               echo "$name $version is already on npm."
             else
               echo "Publishing $name $version."
-              npm publish --workspace "$name" --access public --provenance
+              npm publish --workspace "$name" --access public --provenance=false
             fi
           done

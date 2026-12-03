@@ -59,11 +59,10 @@ the ffmpeg updates and Caption prices workflows open pull requests weekly.
 Studio and `@firstpass/playhq` belong to PIVT Media Pty Ltd and are all rights reserved: the source is for reference
 only, the app's `package.json` is private and `UNLICENSED`, and the published package is `UNLICENSED` with its LICENSE
 (HQ's PRD-6). The package is published without a provenance statement, which npm accepts only from a public repository.
-- Decided: Matt, 22 November 2026 (#601); no provenance, Matt for FirstPassVisionVantage, 18 November 2026 (its #46), and this repository private since 2 December 2026
-- Code: `LICENSE`, `packages/playhq/LICENSE`, `package.json`, `packages/playhq/package.json`
+- Decided: Matt, 22 November 2026 (#601); no provenance, Matt for FirstPassVisionVantage, 18 November 2026 (its #46), and this repository private since 2 December 2026; `@firstpass/playhq` 0.2.1 replaces 0.2.0, which npm still shows as MIT, 3 December 2026 (#616)
+- Code: `LICENSE`, `packages/playhq/LICENSE`, `package.json`, `packages/playhq/package.json`, `.github/workflows/publish-packages.yml::--provenance=false`
 - Superseded: open source under the MIT licence, 19 October 2026 (#67), until 22 November 2026
 - Tests: `scripts/test-licence.py`
-- Not built: npm still has `@firstpass/playhq` 0.2.0 marked MIT (published before #601), and `publish-packages.yml` still asks for a provenance statement, so its next publish would be refused while this repository is private. Both need a new package version.
 
 ### ENG-7 The specs are the source of truth, and a check keeps them joined to the code
 `docs/specs` records every rule with its decision, code, tests and guide section; `scripts/check-specs.py` fails Tests
