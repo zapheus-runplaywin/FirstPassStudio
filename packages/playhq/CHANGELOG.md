@@ -1,5 +1,11 @@
 # @firstpass/playhq
 
+## 0.2.1 (2026-12-03)
+
+All rights reserved: `UNLICENSED`, with PIVT Media Pty Ltd's LICENSE, instead of the MIT licence 0.2.0 was published
+under (Matt, 22 November 2026, Studio #601). Published without a provenance statement, which npm refuses from a private
+repository. No code changes.
+
 ## 0.2.0 (2026-11-13)
 
 Moved into FirstPass Studio's repository and published to the public npm registry as

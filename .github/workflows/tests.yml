@@ -9,6 +9,8 @@
 #   NDI output module: native/ndi built, and its send timing against a stand-in NDI runtime.
 #   Packages: npm audit on the packages that ship (not the build tools), so a known vulnerability in
 #   one turns the pull request red the day it is published rather than waiting for Dependabot's month.
+#   Specs: docs/specs still point at code, tests and guide sections that exist, every test file is cited by a
+#   rule, and Studio is still all rights reserved (scripts/check-specs.py, docs/specs/README.md).
 # PlayHQ is never called: the tests that need it run against recorded answers.
 # Each run's summary page has a results table and every failure with its message
 # (test/support/github-report.mts), and failures are marked on the test in the pull request's Files tab.
@@ -35,6 +37,12 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # First, as it takes a second: a spec pointing at something that's gone, or a test no rule cites, fails here.
+      - name: The specs point at code and tests that exist
+        run: |
+          python3 scripts/test-check-specs.py
+          python3 scripts/check-specs.py
+          python3 scripts/test-licence.py
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 24
