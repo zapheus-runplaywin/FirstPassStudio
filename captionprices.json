@@ -114,8 +114,8 @@
         "out": 12
       },
       "daybreak-blue-latest": {
-        "in": 4,
-        "out": 20
+        "in": 5,
+        "out": 30
       },
       "daybreak-red-latest": {
         "in": 12.5,
@@ -446,8 +446,8 @@
         "out": 180
       },
       "gpt-5.6": {
-        "in": 4,
-        "out": 20
+        "in": 5,
+        "out": 30
       },
       "gpt-5.6-cyber": {
         "in": 12.5,
@@ -458,8 +458,8 @@
         "out": 1.2
       },
       "gpt-5.6-sol": {
-        "in": 4,
-        "out": 20
+        "in": 5,
+        "out": 30
       },
       "gpt-5.6-terra": {
         "in": 2,
@@ -550,8 +550,8 @@
         "out": 2.4
       },
       "gpt-daybreak-blue-latest": {
-        "in": 4,
-        "out": 20
+        "in": 5,
+        "out": 30
       },
       "gpt-daybreak-red-latest": {
         "in": 12.5,
