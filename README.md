@@ -1140,9 +1140,10 @@ recording is paused (a `practice` line at each end). Every Studio page shows a r
 
 ## Roadmap
 
-- **FirstPassVantage live athlete stats (future):** connect to FirstPassVantage for more detailed athlete stats while a
-  game is on (per athlete, beyond the goals and attempts PlayHQ has), to show beside the position match ups, team lists
-  and shooting stats. Not built yet.
+Nothing is listed here at present. Live athlete stats from FirstPass Vantage, once this section's only entry, are
+built: Studio signs in to the club's FirstPass HQ and shows the stats the club's statistician records (see
+[docs/specs/firstpass-stats.md](docs/specs/firstpass-stats.md)). Ideas that are parked or decided against are in
+[docs/specs/parked-and-not-built.md](docs/specs/parked-and-not-built.md).
 
 ## Finals
 
