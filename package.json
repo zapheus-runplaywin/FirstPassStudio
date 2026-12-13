@@ -27,7 +27,7 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "1.14.0",
-    "@firstpass/engine": "0.2.1",
+    "@firstpass/engine": "0.3.0",
     "@firstpass/playhq": "0.2.1",
     "@firstpass/schema": "0.2.0",
     "@google/genai": "3.6.1",
