@@ -13,9 +13,9 @@
     const css = getComputedStyle(document.documentElement);
     ['--pivt', '--studio', '--comp'].forEach(v => root.setProperty(v, parseFloat(css.getPropertyValue(v)) * size + 'px'));
   }
-  // The brand kit's two FirstPass Studio logos: dark for a dark picture behind it, light for a light one.
+  // The brand kit's two FirstPass Studio logos, and PIVT Media's two: dark for a dark picture behind them, light for a light one.
   const dark = (params.get('mode') || params.get('theme') || 'light').toLowerCase() === 'dark';
-  if (dark) $<HTMLImageElement>('studio').src = 'studio/firstpass-studio.svg';
+  if (dark) { $<HTMLImageElement>('studio').src = 'studio/firstpass-studio.svg'; $<HTMLImageElement>('pivt').src = 'studio/pivt.svg'; }
   $('pivt').hidden = params.get('pivt') === '0';
   $('studio').hidden = params.get('studio') === '0';
   $('left').hidden = $('pivt').hidden && $('studio').hidden;

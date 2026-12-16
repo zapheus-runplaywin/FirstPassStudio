@@ -93,3 +93,13 @@ The Output page's PVW button and the Devices tab's Preview buttons open the page
 - Code: `public/pvw.ts`
 - Tests: `test/pvw.test.mts`
 - Guide: [The Output page](../user-guide/index.html#s3-3)
+
+### GFX-11 PIVT Media's logo is gold and suits the picture behind it
+PIVT Media's logo is its gold (#E09F00) mark and MEDIA with PIVT beside them: white PIVT over a dark picture
+(`public/studio/pivt.svg`) and black PIVT over a light one (`public/studio/pivt-light.svg`). The branding logos, the
+break ad and the social pictures each show the one that matches the FirstPass Studio logo they show beside it, and the
+ad's streaks and burst are in PIVT's gold.
+- Decided: Matt, 16 December 2026 (new PIVT Media logo, orange changed to gold)
+- Code: `public/ad.ts`, `public/branding.ts`, `public/social.ts`, `public/ad.html`
+- Tests: `test/pivt-logo.test.mts`
+- Guide: [Always on](../user-guide/index.html#s5-1)

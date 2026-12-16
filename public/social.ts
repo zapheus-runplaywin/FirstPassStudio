@@ -1239,7 +1239,7 @@ window.socialReady = (async () => {
     const face = (css: string | undefined, font: string | undefined) => css ? loadCss(css).then(() => document.fonts && document.fonts.load(`700 80px "${font}"`)).catch(() => null) : null;
     const fontLoaded = Promise.all([face(t.fontCss, t.font), face(t.scriptCss, t.script)]);
     const markLight = t.mark ? t.mark === 'light' : d.look.light;
-    if (markLight) $<HTMLImageElement>('mark').src = 'studio/firstpass-studio-light.svg';
+    if (markLight) { $<HTMLImageElement>('mark').src = 'studio/firstpass-studio-light.svg'; $<HTMLImageElement>('pivt').src = 'studio/pivt-light.svg'; }
     foot(d);
     const missing = { fixtures: drawFixtures, matchup: drawMatchup, onstream: drawOnStream, commentators: drawCommentators, polaroid: drawPolaroid,
       story: drawStory, worm: drawWorm, watch: drawWatch, moments: drawMoments, gamestats: drawGameStats, shooting: drawShooting, h2h: drawH2H, teamsheet: drawTeamSheet, runs: drawRuns, supershottime: drawSuperShotTime, comeback: drawComeback, potm: drawPotm, teamround: drawTeamRound, spotlight: drawSpotlight, sponsorspot: drawSponsorSpot, thanks: drawThanks,
