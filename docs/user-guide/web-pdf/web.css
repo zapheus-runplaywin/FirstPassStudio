@@ -3,7 +3,7 @@
    pacific blue for structure. Each chapter is one tall page, so nothing is cut by a page break. */
 :root {
   --navy: #0F172A; --soft: #1E293B; --soft-2: #253349; --white: #FFFFFF; --muted: #CBD5E1; --faint: #94A3B8;
-  --blue: #2274A5; --blue-2: #3E93C8; --orange: #F75C03; --gold: #E09F00; --line: rgba(203,213,225,.14);
+  --blue: #2274A5; --blue-2: #3E93C8; --orange: #F75C03; --gold: #F1C40F; --line: rgba(203,213,225,.14);
   --font: "Montserrat", system-ui, sans-serif; --mono: ui-monospace, Menlo, Consolas, monospace;
   --r: 14px; --pad: 76px;
   color-scheme: dark;

@@ -66,7 +66,7 @@
   }
   streaks($('streaksIn'), .2);
   streaks($('streaksOut'), 0);
-  const sparkColours = ['#E09F00', '#e09f00', '#ffc94d', '#ffffff', '#f75c03'];  // PIVT Media's gold and FirstPass Studio's colours
+  const sparkColours = ['#f1c40f', '#e09f00', '#ffc94d', '#ffffff', '#f75c03'];  // PIVT Media's gold and FirstPass Studio's colours
   for (let i = 0; i < 44; i++) {
     const s = document.createElement('div');
     s.className = 'spark';

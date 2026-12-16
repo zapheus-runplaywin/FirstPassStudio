@@ -10,17 +10,17 @@
   --accent: #F75C03; --blue: #2274A5; --gold: #B58E00; --soft: #E8F1F7; --warn-bg: #FFF4E5; --warn-fg: #8A3B00;
   /* The app's own colours for mockups: always the light Studio look. */
   --ui-bg: #F8FAFC; --ui-panel: #FFFFFF; --ui-ink: #0F172A; --ui-muted: #475569; --ui-line: #E2E8F0; --ui-line2: #CBD5E1;
-  --ui-blue: #2274A5; --ui-blue-soft: #E8F1F7; --ui-orange: #F75C03; --ui-gold: #E09F00; --ui-navy: #0F172A; --ui-ok: #127A3E;
+  --ui-blue: #2274A5; --ui-blue-soft: #E8F1F7; --ui-orange: #F75C03; --ui-gold: #F1C40F; --ui-navy: #0F172A; --ui-ok: #127A3E;
   --display: "Montserrat", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
   --body: "Montserrat", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --bg: #0B1120; --fg: #F1F5F9; --muted: #CBD5E1; --line: #1E293B; --panel: #111A2E;
-  --accent: #FF7A2E; --blue: #6CB4E4; --gold: #E09F00; --soft: #13263A; --warn-bg: #3A2410; --warn-fg: #FFD2B0; color-scheme: dark } }
+  --accent: #FF7A2E; --blue: #6CB4E4; --gold: #F1C40F; --soft: #13263A; --warn-bg: #3A2410; --warn-fg: #FFD2B0; color-scheme: dark } }
 :root[data-theme="dark"] {
   --bg: #0B1120; --fg: #F1F5F9; --muted: #CBD5E1; --line: #1E293B; --panel: #111A2E;
-  --accent: #FF7A2E; --blue: #6CB4E4; --gold: #E09F00; --soft: #13263A; --warn-bg: #3A2410; --warn-fg: #FFD2B0; color-scheme: dark }
+  --accent: #FF7A2E; --blue: #6CB4E4; --gold: #F1C40F; --soft: #13263A; --warn-bg: #3A2410; --warn-fg: #FFD2B0; color-scheme: dark }
 
 body { background: var(--bg); color: var(--fg); font-family: var(--body); line-height: 1.55; font-size: 15px;
        padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 64px; }
@@ -67,7 +67,7 @@ ul.tight { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
 .blk.anim { background: #FFC9A6; }
 .blk.video { background: #F7E08A; }
 .blk.hold { background: repeating-linear-gradient(135deg, #E2E8F0 0 6px, #F1F5F9 6px 12px); }
-.blk.scene { background: #0F172A; color: #E09F00; }
+.blk.scene { background: #0F172A; color: #F1C40F; }
 .pinned { min-width: 640px; height: 14px; border-radius: 4px; background: #CDE7D6; font-size: 10.5px; color: #0F172A; padding: 0 6px; display: flex; align-items: center; font-weight: 700; }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12.5px; color: var(--muted); }
 .legend i { display: inline-block; width: 14px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
