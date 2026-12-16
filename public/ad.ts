@@ -47,6 +47,8 @@
   const markSrc = dark ? 'studio/firstpass-studio.svg' : 'studio/firstpass-studio-light.svg';
   $<HTMLImageElement>('mark').src = markSrc;
   $('markShine').style.webkitMaskImage = $('markShine').style.maskImage = `url("${markSrc}")`;
+  // PIVT Media's logo swaps the same way: white PIVT over a dark picture, black over a light one.
+  $<HTMLImageElement>('pivt').src = dark ? 'studio/pivt.svg' : 'studio/pivt-light.svg';
 
   const tagline = (params.get('tagline') || '').trim();
   if (tagline) { $('tagline').textContent = tagline; $('tagline').hidden = false; }
@@ -64,7 +66,7 @@
   }
   streaks($('streaksIn'), .2);
   streaks($('streaksOut'), 0);
-  const sparkColours = ['#f1c40f', '#ff8a1f', '#9b30ff', '#ffffff', '#d9468f'];
+  const sparkColours = ['#8b5cf6', '#c4b5fd', '#f1c40f', '#ffffff', '#f75c03'];  // PIVT Media's purple and FirstPass Studio's colours
   for (let i = 0; i < 44; i++) {
     const s = document.createElement('div');
     s.className = 'spark';
