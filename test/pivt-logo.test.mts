@@ -1,21 +1,21 @@
-// PIVT Media's logo (Matt, 16 December 2026): gold (#E09F00) mark and MEDIA, with PIVT in white over a dark picture
+// PIVT Media's logo (Matt, 16 December 2026): vivid royal purple (#8B5CF6) mark and MEDIA, with PIVT in white over a dark picture
 // (studio/pivt.svg) or black over a light one (studio/pivt-light.svg). Every page that shows it picks the one that
-// matches the FirstPass Studio logo beside it, and the ad's streaks and burst are in PIVT's gold, not the old
-// violet-to-orange badge's colours.
+// matches the FirstPass Studio logo beside it, and the ad's streaks and burst are in PIVT's purple, not the old
+// violet-to-orange badge's colours or the short-lived gold.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 
 const read = (f: string) => fs.readFileSync(path.join(import.meta.dirname, '..', f), 'utf8');
-const GOLD = '#E09F00';
+const PURPLE = '#8B5CF6';
 
-test('the two PIVT Media logos: gold mark, white or black PIVT, same shape', () => {
+test('the two PIVT Media logos: purple mark, white or black PIVT, same shape', () => {
   const dark = read('public/studio/pivt.svg'), light = read('public/studio/pivt-light.svg');
   for (const [svg, ink] of [[dark, '#FFFFFF'], [light, '#000000']]) {
     assert.match(svg, /<title>PIVT Media<\/title>/);
     const fills = [...svg.matchAll(/<path fill="(#[0-9A-F]{6})"/g)].map(m => m[1]);
-    assert.deepEqual(fills, [GOLD, ink], 'gold first (the mark and MEDIA), then PIVT');
+    assert.deepEqual(fills, [PURPLE, ink], 'purple first (the mark and MEDIA), then PIVT');
     assert.doesNotMatch(svg, /linearGradient|#9c2aff|#fb8131/i, 'nothing left of the old gradient badge');
   }
   const viewBox = (s: string) => s.match(/viewBox="([^"]+)"/)![1];
@@ -40,9 +40,12 @@ test('each page shows the PIVT Media logo that suits its background, as it does 
   assert.match(read('public/social.ts'), /if \(markLight\) \{[^}]*firstpass-studio-light\.svg[^}]*\('pivt'\)\.src = 'studio\/pivt-light\.svg'/);
 });
 
-test("the ad's colours are PIVT Media's gold", () => {
+test("the ad's colours are PIVT Media's purple", () => {
   const html = read('public/ad.html');
-  assert.match(html, /--pivt-gold: #e09f00/i);
+  assert.match(html, /--pivt-colour: #8b5cf6/i);
+  assert.match(html, /rgba\(139,92,246,var\(--glow\)\)/, 'the glow is the same purple');
+  assert.doesNotMatch(html, /#e09f00|224, *159, *0/i, 'nothing left of the gold');
   assert.doesNotMatch(html, /--violet|--purple|--magenta|155, *48, *255/, 'the old badge colours are gone, the glow included');
-  assert.doesNotMatch(read('public/ad.ts'), /#9b30ff|#d9468f/i, 'and from the sparkles');
+  assert.doesNotMatch(read('public/ad.ts'), /#9b30ff|#d9468f|#e09f00/i, 'and from the sparkles');
+  assert.match(read('public/ad.ts'), /'#8b5cf6'/, 'the sparkles include PIVT purple');
 });
