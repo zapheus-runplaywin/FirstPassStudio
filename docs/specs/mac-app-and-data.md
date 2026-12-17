@@ -76,7 +76,8 @@ The code is one signed archive (asar) with the fuses that stop the app running a
 least it needs, and what must run from disk points at the copy unpacked beside the archive. The app packs only the files
 `package.json` lists, so every module it loads must be listed. It is built for Apple silicon only. Only an NDI runtime
 whose signature verifies with Vizrt's or NewTek's Developer ID is loaded.
-- Decided: security review S4 and S7, 24 October 2026 (#244, #245); Apple silicon, 16 October 2026 (#50)
+The app's update check uses a semver clear of known advisories, and the native modules build with a patched tar.
+- Decided: security review S4 and S7, 24 October 2026 (#244, #245); Apple silicon, 16 October 2026 (#50); patched semver and tar, Dependabot triage asked by Matt, 17 December 2026
 - Code: `package.json`, `build/entitlements.mac.plist`, `unpacked.ts`, `desktop/signed.ts`
 - Tests: `test/app-hardening.test.mts`, `test/packaging.test.mts`, `test/ndi-signed.test.mts`
 - Guide: [The Mac app](../user-guide/index.html#sr-1)
