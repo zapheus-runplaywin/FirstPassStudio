@@ -101,3 +101,33 @@ test('every script, stylesheet and image a page links to exists', () => {
   }
   assert.deepEqual(missing, []);
 });
+
+// Dependabot, 17 December 2026: electron-updater (shipped in the app) asked for semver ~7.7.3, which has a ReDoS in range
+// parsing (GHSA-rfgr-cjwv-66j6), so package.json overrides it to 7.8.6 or later. node-gyp 13.2 builds native/ndi and
+// native/decklink with tar 8, clear of the tar 7 extraction advisories. The root tar stays on 7.5.21 until
+// electron-builder moves to tar 8 (its 26.x still calls tar 7's API); it only unpacks Electron's and Node's own headers.
+const lockedVersions = (lockfile: string, name: string) => {
+  const lock = JSON.parse(fs.readFileSync(path.join(ROOT, lockfile), 'utf8')) as { packages: Record<string, { version?: string }> };
+  return Object.entries(lock.packages)
+    .filter(([key]) => key === `node_modules/${name}` || key.endsWith(`/node_modules/${name}`))
+    .map(([key, value]) => ({ key, version: value.version ?? '' }));
+};
+const atLeast = (version: string, floor: string) => {
+  const [a, b] = [version, floor].map(v => v.split('.').map(Number));
+  for (let i = 0; i < 3; i++) if (a[i] !== b[i]) return a[i] > b[i];
+  return true;
+};
+
+test('the update check and the native modules\' build tool use patched semver and tar', () => {
+  const semver = lockedVersions('package-lock.json', 'semver');
+  assert.ok(semver.length > 0);
+  for (const { key, version } of semver) {
+    const floor = version.startsWith('7.') ? '7.8.6' : version.startsWith('6.') ? '6.3.2' : '5.7.3';
+    assert.ok(atLeast(version, floor), `${key} is semver ${version}; ${floor} or later fixes the ReDoS in range parsing`);
+  }
+  for (const dir of ['native/ndi', 'native/decklink']) {
+    const tar = lockedVersions(`${dir}/package-lock.json`, 'tar');
+    assert.ok(tar.length > 0, `${dir} builds with node-gyp, which unpacks headers with tar`);
+    for (const { key, version } of tar) assert.ok(atLeast(version, '8.0.2'), `${dir} ${key} is tar ${version}; 8.0.2 or later is clear of the extraction advisories`);
+  }
+});
