@@ -485,6 +485,10 @@
         "in": 0.1,
         "out": 0.5
       },
+      "gpt-6-luna-healthcare": {
+        "in": 0.1,
+        "out": 0.5
+      },
       "gpt-6-rosalind": {
         "in": 10,
         "out": 50
@@ -502,6 +506,10 @@
         "out": 10
       },
       "gpt-6.1-terra": {
+        "in": 1,
+        "out": 5
+      },
+      "gpt-6.1-terra-healthcare": {
         "in": 1,
         "out": 5
       },
@@ -524,6 +532,14 @@
       "gpt-6.2-sol-healthcare": {
         "in": 2,
         "out": 10
+      },
+      "gpt-6.3-astra": {
+        "in": 8,
+        "out": 40
+      },
+      "gpt-6.3-astra-healthcare": {
+        "in": 8,
+        "out": 40
       },
       "gpt-audio": {
         "in": 2.5,
@@ -804,6 +820,10 @@
         "out": 0
       },
       "lyria-3.5-pro-preview": {
+        "in": 0,
+        "out": 0
+      },
+      "lyria-4": {
         "in": 0,
         "out": 0
       },
