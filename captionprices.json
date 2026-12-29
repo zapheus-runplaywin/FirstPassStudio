@@ -79,6 +79,10 @@
         "in": 4,
         "out": 20
       },
+      "claude-opus-5-6": {
+        "in": 4,
+        "out": 20
+      },
       "claude-sonnet-4-5": {
         "in": 3,
         "out": 15
@@ -96,6 +100,10 @@
         "out": 10
       },
       "claude-sonnet-5-5": {
+        "in": 2,
+        "out": 10
+      },
+      "claude-sonnet-5-6": {
         "in": 2,
         "out": 10
       }
@@ -525,6 +533,10 @@
         "in": 8,
         "out": 40
       },
+      "gpt-6.2-cyber": {
+        "in": 40,
+        "out": 200
+      },
       "gpt-6.2-sol": {
         "in": 2,
         "out": 10
@@ -538,6 +550,10 @@
         "out": 40
       },
       "gpt-6.3-astra-healthcare": {
+        "in": 8,
+        "out": 40
+      },
+      "gpt-6.3-astra-law": {
         "in": 8,
         "out": 40
       },
@@ -758,6 +774,10 @@
       "gemini-gemma-2-9b-it": {
         "in": 0.35,
         "out": 1.05
+      },
+      "gemini-helium": {
+        "in": 1.5,
+        "out": 7.5
       },
       "gemini-omni-1.1-flash": {
         "in": 1.5,
