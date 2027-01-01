@@ -40,7 +40,7 @@ cover = '''<div class="page cover" data-title="Cover">
     <div class="kicker">User guide</div>
     <h1>Graphics that<br><em>follow the game.</em></h1>
     <p class="tag">Broadcast graphics for netball livestreams, fed live from PlayHQ and run from one Mac.</p>
-    <div class="foot">Version 1 · October 2026 <span>·</span> by <img src="../img-web/pivt.jpg" alt="PIVT"></div>
+    <div class="foot">Version 1 · October 2026 <span>·</span> by <img src="../img/pivt.svg" alt="PIVT Media"></div>
   </div>
 </div>'''
 
@@ -93,13 +93,13 @@ mosaic = '''<div class="page mosaic" data-title="FirstPass Studio User Guide">
   <div class="veil"></div>
   <div class="panel"><img class="mark" src="../img/1p-studio.svg" alt="1P Studio"><img class="word" src="../img/firstpass-studio.svg" alt="FirstPass Studio"><div class="kicker">User guide</div>
     <p>Broadcast graphics for netball livestreams, fed live from PlayHQ and run from one Mac.</p></div>
-  <div class="by"><div>Version 1 · October 2026 <span>·</span> by <img src="../img-web/pivt.jpg" alt="PIVT"></div></div>
+  <div class="by"><div>Version 1 · October 2026 <span>·</span> by <img src="../img/pivt.svg" alt="PIVT Media"></div></div>
 </div>'''
 
 back = f'''<div class="page back" data-title="FirstPass Studio">{COURT}
   <img class="mark" src="../img/1p-studio.svg" alt="1P Studio">
   <img class="word" src="../img/firstpass-studio.svg" alt="FirstPass Studio">
-  <div class="by">Made by <img src="../img-web/pivt.jpg" alt="PIVT"></div>
+  <div class="by">Made by <img src="../img/pivt.svg" alt="PIVT Media"></div>
   <p>FirstPass Studio is made by PIVT. The Elite Netball League, its clubs, athletes and sponsors are fictional.</p>
 </div>'''
 

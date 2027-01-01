@@ -1,5 +1,9 @@
 # @firstpass/playhq
 
+## 0.2.2 (2027-01-02)
+
+The LICENSE no longer says its repository is public, which it isn't at present; the terms are the same. No code changes.
+
 ## 0.2.1 (2026-12-03)
 
 All rights reserved: `UNLICENSED`, with PIVT Media Pty Ltd's LICENSE, instead of the MIT licence 0.2.0 was published

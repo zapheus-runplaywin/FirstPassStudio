@@ -19,6 +19,7 @@ Run it from the repository folder (needs Playwright's Chromium, ffmpeg and pytho
 ```
 node docs/user-guide/shots/run.js            # every shot
 node docs/user-guide/shots/run.js output     # only the shots with "output" in their name
+node docs/user-guide/shots/run.js s-output   # a shot's whole name takes just that one
 KEEP=1 node docs/user-guide/shots/run.js     # set the night up and leave Studio running to look at
 ```
 
