@@ -4,6 +4,7 @@
 // run order, music, sponsors, planner), and each page is photographed by Playwright's Chromium.
 //   node docs/user-guide/shots/run.js            every shot, dark (img-web, for the web PDF and the page) and light (img-print, for the print PDF)
 //   node docs/user-guide/shots/run.js output     only the shots whose name has "output" in it
+//   node docs/user-guide/shots/run.js s-output   a shot's whole name takes just that one
 //   KEEP=1 node docs/user-guide/shots/run.js     set up and leave Studio running to look at (prints its link)
 // See README.md.
 
@@ -21,6 +22,7 @@ const { SHOTS } = require('./shots');
 
 const GUIDE = path.join(__dirname, '..');
 const only = process.argv[2] || '';
+const wanted = SHOTS.filter(s => SHOTS.some(x => x.name === only) ? s.name === only : s.name.includes(only));
 const WIDTH = 1440; // the 13" MacBook's default window, so every shot fits the smaller Mac
 
 // Renders an SVG in the assets folder to a PNG (with Montserrat from Studio's own fonts).
@@ -209,8 +211,11 @@ async function main() {
     for (const theme of ['dark', 'light']) {
       const out = path.join(GUIDE, theme === 'dark' ? 'img-web' : 'img-print');
       fs.mkdirSync(out, { recursive: true });
+      // The branding logos made for the picture behind them (GFX-11): the Output page's preview is dark or light with the theme.
+      const branding = (await studio.get('/api/scene')).sources.find(s => s.name === 'Branding logos');
+      await studio.post('/api/scene', { type: 'update', id: branding.id, changes: { url: `branding.html?mode=${theme}` } });
       const context = await browser.newContext({ viewport: { width: WIDTH, height: 900 }, deviceScaleFactor: 2, colorScheme: theme });
-      for (const shot of SHOTS.filter(s => s.name.includes(only))) {
+      for (const shot of wanted) {
         const page = await context.newPage();
         try { await shot.take({ page, studio, wait, out: path.join(out, `${shot.name}.jpg`) }); console.log(theme, shot.name); }
         catch (err) { console.log(theme, shot.name, 'FAILED', err.message.split('\n')[0]); }
@@ -227,16 +232,16 @@ async function main() {
   execFileSync('python3', ['-c', `
 import glob, os, sys
 from PIL import Image
-guide, only = sys.argv[1], sys.argv[2]
+guide, only = sys.argv[1], sys.argv[2].split(',')
 for src, dst in (('img-web', 'img'), ('img-print', os.path.join('img', 'light'))):
     os.makedirs(os.path.join(guide, dst), exist_ok=True)
     for f in glob.glob(os.path.join(guide, src, 's-*.jpg')):
         name = os.path.basename(f)[:-4]
-        if only not in name: continue
+        if name not in only: continue
         im = Image.open(f).convert('RGB')
         if im.width > 1200: im = im.resize((1200, round(im.height * 1200 / im.width)), Image.LANCZOS)
         im.save(os.path.join(guide, dst, name + '.webp'), quality=86, method=6)
-`, GUIDE, only], { stdio: 'inherit' });
+`, GUIDE, wanted.map(s => s.name).join(',')], { stdio: 'inherit' });
 }
 
 main().catch(err => { console.error(err); process.exit(1); });
