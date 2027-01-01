@@ -26,24 +26,24 @@
     "pretest:ci": "npm run build && tsc -p test"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "1.14.0",
+    "@anthropic-ai/sdk": "1.25.0",
     "@firstpass/engine": "0.3.0",
     "@firstpass/playhq": "0.2.1",
     "@firstpass/schema": "0.2.0",
-    "@google/genai": "3.6.1",
-    "@supabase/realtime-js": "2.119.2",
+    "@google/genai": "3.12.0",
+    "@supabase/realtime-js": "2.121.0",
     "atem-connection": "3.11.1",
     "electron-updater": "6.8.11",
-    "openai": "7.65.0",
+    "openai": "7.82.1",
     "qrcode-generator": "2.0.4",
     "yaml": "2.9.1"
   },
   "devDependencies": {
-    "@types/node": "26.6.11",
-    "electron": "45.5.0",
+    "@types/node": "26.6.12",
+    "electron": "45.8.2",
     "electron-builder": "26.18.0",
-    "playwright": "1.65.1",
-    "typescript": "7.0.2"
+    "playwright": "1.66.1",
+    "typescript": "7.1.2"
   },
   "build": {
     "appId": "com.runplaywin.firstpassstudio",
