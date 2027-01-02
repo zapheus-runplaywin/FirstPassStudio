@@ -286,8 +286,8 @@ published update, `v0.1.3-test.12` for a test build (12 is the run number, so a 
 published version will need). The tags are under **Tags** on the repository's code page.
 
 Each release's notes list the titles of the pull requests merged since the last published version (found from its
-tag), so a clear PR title is what people read on the release. Only the titles go out, with no links, since this
-repository is private. A test build shows the same notes in its run summary.
+tag), so a clear PR title is what people read on the release. Only the titles go out, with no links, so the
+notes read the same whether this repository is public or private. A test build shows the same notes in its run summary.
 
 The app includes ffmpeg (for converting ProRes clips in the Studio scene). The workflow builds it from source with
 `vendor/ffmpeg/build.sh` (an LGPL build with VP9 and Opus, versions in that file) and caches it, so it's only rebuilt
@@ -304,8 +304,8 @@ It builds the Blackmagic output module the same way (`native/decklink`, `npm run
 Blackmagic software); from a checkout run `npm install` and `npm run build` there once, or the Output page says it's missing.
 The NDI output module (`native/ndi`) builds and is run from a checkout the same way, needing no NDI software to build.
 
-Updates come from GitHub Releases, which an app can't read from a private repository, so releases go to a separate
-public repository, `zapheus-runplaywin/FirstPassStudio-releases`, holding only the built app.
+Updates come from GitHub Releases, which an app can't read from a private repository. This one is sometimes private, so
+releases go to a separate repository that is always public, `zapheus-runplaywin/FirstPassStudio-releases`, holding only the built app.
 
 One-time setup:
 

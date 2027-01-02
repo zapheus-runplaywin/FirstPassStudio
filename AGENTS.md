@@ -1,6 +1,6 @@
 # Agent notes for FirstPass Studio
 
-Building a new FirstPass app, or changing how Studio signs in, finds clubs or checks access in FirstPass HQ? Follow the conventions guideline at `docs/new-app-conventions.md` in the `zapheus-runplaywin/FirstPassHQ` repo, the one copy for every FirstPass repo. Keep club and member details out of this repo: it has been public, and may be again.
+Building a new FirstPass app, or changing how Studio signs in, finds clubs or checks access in FirstPass HQ? Follow the conventions guideline at `docs/new-app-conventions.md` in the `zapheus-runplaywin/FirstPassHQ` repo, the one copy for every FirstPass repo. Keep club and member details out of this repo: it is public (Matt, 2 January 2027).
 
 ## Specifications: the source of truth
 
